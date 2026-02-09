@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第四课</title>
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", Arial, sans-serif;
+        }
+
+        /* 页面容器 */
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 标题样式 */
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* 每一组内容的样式 */
+        .sentence-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 6px;
+        }
+
+        /* 每行文本+图标容器样式 */
+        .text-row {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        /* 播放语音按钮样式 */
+        .play-icon {
+            font-size: 16px;
+            color: #ff6b00; /* 橙色区分播放按钮 */
+            cursor: pointer;
+            margin-right: 8px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+            flex-shrink: 0; /* 防止图标被压缩 */
+        }
+
+        .play-icon:hover {
+            color: #e05a00;
+        }
+
+        /* 播放中样式 */
+        .play-icon.playing {
+            color: #ff0000;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* 图标按钮样式 */
+        .toggle-icon {
+            font-size: 16px;
+            color: #007bff;
+            cursor: pointer;
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+            flex-shrink: 0; /* 防止图标被压缩 */
+        }
+
+        .toggle-icon:hover {
+            color: #0056b3;
+        }
+
+        /* 隐藏状态的图标样式 */
+        .toggle-icon.hidden {
+            color: #dc3545;
+        }
+
+        .toggle-icon.hidden:hover {
+            color: #c82333;
+        }
+
+        /* 各行文本的样式 */
+        .text-content {
+            flex: 1;
+        }
+
+        .chinese {
+            font-size: 18px;
+            color: #212529;
+        }
+
+        .pinyin {
+            font-size: 16px;
+            color: #6c757d;
+        }
+
+        .french {
+            font-size: 16px;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>第四课</h1>
+        
+        <!-- 对话组1：李经理介绍新同事 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">李经理：小王，过来一下！我给你介绍一位新同事。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">lǐ jīng lǐ：xiǎo wáng，guò lái yí xià！wǒ gěi nǐ jiè shào yí wèi xīn tóng shì。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Monsieur Li Wang: Xiao Wang, viens ici! Je vais te présenter un nouveau collègue.</div>
+            </div>
+        </div>
+
+        <!-- 对话组2：介绍王静 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">李经理：这是王静，她是我们公司的老同事，负责人事管理工作。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">lǐ jīng lǐ：zhè shì wáng jìng，tā shì wǒ men gōng sī de lǎo tóng shì，fù zé rén shì guǎn lǐ gōng zuò。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Monsieur Li Wang: C'est Wang Jing. C'est une ancienne collègue de notre société, elle est responsable de la gestion du personnel.</div>
+            </div>
+        </div>
+
+        <!-- 对话组3：介绍张宇 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">李经理：他是新来的同事，张宇。他从明天开始和我们一起工作。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">lǐ jīng lǐ：tā shì xīn lái de tóng shì，zhāng yǔ。tā cóng míng tiān kāi shǐ hé wǒ men yì qǐ gōng zuò。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Monsieur Li Wang: C'est le nouveau collègue, Zhang Yu. Il va travailler avec nous à partir de demain.</div>
+            </div>
+        </div>
+
+        <!-- 对话组4：互相问候 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王静：张宇，你好！欢迎你加入我们公司，很高兴认识你。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng jìng：zhāng yǔ，nǐ hǎo！huān yíng nǐ jiā rù wǒ men gōng sī，hěn gāo xìng rèn shi nǐ。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Jing: Bonjour Zhang Yu! Bienvenue dans notre société, ravi de te connaître.</div>
+            </div>
+        </div>
+
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">张宇：王姐，你好！我也很高兴认识你，谢谢你们的欢迎。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">zhāng yǔ：wáng jiě，nǐ hǎo！wǒ yě hěn gāo xìng rèn shi nǐ，xiè xie nǐ men de huān yíng。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Zhang Yu: Bonjour Wang Jie! Je suis aussi ravi de te connaître, merci pour votre accueil.</div>
+            </div>
+        </div>
+
+        <!-- 对话组5：询问家乡 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王静：不用谢！你来自哪里呀？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng jìng：bú yòng xiè！nǐ lái zì nǎ lǐ ya？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Jing: De rien! D'où viens-tu?</div>
+            </div>
+        </div>
+
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">张宇：我来自昆明。这是我第一次来上海。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">zhāng yǔ：wǒ lái zì kūn míng。zhè shì wǒ dì yī cì lái shàng hǎi。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Zhang Yu: Je viens de Kunming. C'est la première fois que je viens à Shanghai.</div>
+            </div>
+        </div>
+
+        <!-- 对话组6：工作与气候 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王静：昆明是个好地方！天气比上海好。希望你能习惯这里的夏天和冬天。你在我们公司做什么工作？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng jìng：kūn míng shì gè hǎo dì fāng！tiān qì bǐ shàng hǎi hǎo。xī wàng nǐ néng xí guàn zhè lǐ de xià tiān hé dōng tiān。nǐ zài wǒ men gōng sī zuò shén me gōng zuò？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Jing: Kunming est un excellent endroit! Le climat est meilleur qu'à Shanghai. J'espère que tu pourras t'habituer aux étés et aux hivers d'ici. Quel travail fais-tu dans notre société?</div>
+            </div>
+        </div>
+
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">张宇：我负责产品销售工作，以后请你多帮助我。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">zhāng yǔ：wǒ fù zé chǎn pǐn xiāo shòu gōng zuò，yǐ hòu qǐng nǐ duō bāng zhù wǒ。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Zhang Yu: Je suis responsable de la vente des produits, je compte sur ton aide à l'avenir.</div>
+            </div>
+        </div>
+
+        <!-- 对话组7：安慰与感谢 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">王静：别担心，我们公司的同事都很好，你会喜欢这里的。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">wáng jìng：bié dān xīn，wǒ men gōng sī de tóng shì dōu hěn hǎo，nǐ huì xǐ huan zhè lǐ de。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Wang Jing: Ne t'inquiète pas, les collègues de notre société sont très gentils, tu aimeras ici.</div>
+            </div>
+        </div>
+
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">张宇：太好了，谢谢！</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">zhāng yǔ：tài hǎo le，xiè xie！</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Zhang Yu: C'est trop bien, merci!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局语音合成对象
+        const synth = window.speechSynthesis;
+        // 记录当前播放的图标，用于恢复样式
+        let currentPlayingIcon = null;
+
+        // 播放语音函数
+        function playVoice(icon) {
+            // 停止之前的播放（如果有）
+            if (synth.speaking) {
+                synth.cancel();
+                // 恢复之前播放图标的样式
+                if (currentPlayingIcon) {
+                    currentPlayingIcon.className = "fa fa-play-circle-o play-icon";
+                    currentPlayingIcon = null;
+                }
+            }
+
+            // 获取要播放的中文文本
+            const textContent = icon.nextElementSibling.nextElementSibling;
+            const text = textContent.textContent.trim();
+            
+            if (!text) return;
+
+            // 创建语音实例
+            const utterance = new SpeechSynthesisUtterance(text);
+            // 设置语音参数：中文标准发音、语速放慢为0.7（更自然清晰）
+            utterance.lang = 'zh-CN'; // 中文普通话标准发音
+            utterance.rate = 0.7; // 语速调慢（适配对外汉语教学，0.1最慢，1正常）
+            utterance.volume = 1; // 音量满格
+            utterance.pitch = 1; // 音调正常，保证发音自然
+
+            // 播放开始：修改图标样式
+            icon.className = "fa fa-play-circle-o play-icon playing";
+            currentPlayingIcon = icon;
+
+            // 播放结束：恢复图标样式
+            utterance.onend = function() {
+                icon.className = "fa fa-play-circle-o play-icon";
+                currentPlayingIcon = null;
+            };
+
+            // 播放出错：恢复图标样式
+            utterance.onerror = function() {
+                icon.className = "fa fa-play-circle-o play-icon";
+                currentPlayingIcon = null;
+                alert("语音播放失败，请检查浏览器设置！");
+            };
+
+            // 开始播放
+            synth.speak(utterance);
+        }
+
+        // 控制单行文本显示/隐藏的核心函数
+        function toggleRow(icon) {
+            // 获取当前图标对应的文本内容区域
+            const textContent = icon.nextElementSibling;
+            
+            // 判断当前文本是否显示
+            if (textContent.style.display === "none") {
+                // 显示文本，切换为闭眼图标
+                textContent.style.display = "block";
+                icon.className = "fa fa-eye-slash toggle-icon";
+            } else {
+                // 隐藏文本，切换为睁眼图标，并添加隐藏样式
+                textContent.style.display = "none";
+                icon.className = "fa fa-eye toggle-icon hidden";
+            }
+        }
+    </script>
+</body>
+</html>
